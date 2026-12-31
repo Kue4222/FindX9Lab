@@ -334,15 +334,15 @@ private fun TouchBoosterRootScreen(
         }
     }
 
-    // Preload RewardedAd ทันทีเมื่อเข้าหน้าหลัก / หลังผ่าน Root Gate และเมื่อเน็ตกลับมาออนไลน์
+    // Preload RewardedAd ทันทีเมื่อเข้าหน้าหลัก / หลังผ่าน Root Gate และเมื่อเน็ตกลับมาออนไลน์ (เฉพาะเมื่อเปิดใช้โฆษณา)
     LaunchedEffect(uiState.rootStatus, uiState.isOnline) {
-        if (uiState.isOnline && !RewardedAdManager.hasLoadedAd() && !uiState.rewardedAdState.isLoading) {
+        if (RewardedAdManager.ADS_ENABLED && uiState.isOnline && !RewardedAdManager.hasLoadedAd() && !uiState.rewardedAdState.isLoading) {
             RewardedAdManager.loadAd(context)
         }
     }
 
     LaunchedEffect(selectedTab, uiState.proUnlockedUntilMs) {
-        if (selectedTab == 1) {
+        if (RewardedAdManager.ADS_ENABLED && selectedTab == 1) {
             val remaining = uiState.proUnlockedUntilMs - System.currentTimeMillis()
             if (remaining <= 0L) {
                 selectedTab = 0
@@ -1321,7 +1321,7 @@ private fun ProTweaksTab(
     }
 
     val remainingMs = (uiState.proUnlockedUntilMs - nowMs).coerceAtLeast(0L)
-    val isUnlocked = remainingMs > 0L
+    val isUnlocked = !RewardedAdManager.ADS_ENABLED || remainingMs > 0L
     val adState = uiState.rewardedAdState
 
     LazyColumn(
@@ -1367,10 +1367,10 @@ private fun ProTweaksTab(
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = if (isUnlocked) {
-                                    String.format(Locale.US, strings.proUnlockedBadgeFmt, formatUnlockRemaining(remainingMs))
-                                } else {
-                                    strings.proLockedBadge
+                                text = when {
+                                    !RewardedAdManager.ADS_ENABLED -> "${uiState.appliedProTweakIds.size}/7"
+                                    isUnlocked -> String.format(Locale.US, strings.proUnlockedBadgeFmt, formatUnlockRemaining(remainingMs))
+                                    else -> strings.proLockedBadge
                                 },
                                 color = badgeColor,
                                 fontSize = 10.sp,

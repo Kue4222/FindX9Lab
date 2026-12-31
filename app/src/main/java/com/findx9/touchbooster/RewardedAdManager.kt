@@ -33,6 +33,11 @@ data class RewardedAdState(
  */
 object RewardedAdManager {
     private const val TAG = "RewardedAdManager"
+    /**
+     * ปิดโฆษณาชั่วคราวสำหรับ v0.1 (ช่วงพัฒนา / แจกนอก Play Store)
+     * เปลี่ยนเป็น true เมื่อนำแอปขึ้น Google Play Store และยืนยันใน AdMob แล้ว
+     */
+    const val ADS_ENABLED = false
     const val TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
     const val PROD_REWARDED_AD_UNIT_ID = "ca-app-pub-9086836016868662/8596559637"
 
@@ -54,6 +59,10 @@ object RewardedAdManager {
      * เริ่มต้น MobileAds SDK และ Preload โฆษณาทันทีตั้งแต่เปิดแอป
      */
     fun initializeAndPreload(context: Context) {
+        if (!ADS_ENABLED) {
+            Log.d(TAG, "ADS_ENABLED is false; skipping MobileAds initialization for v0.1")
+            return
+        }
         val appContext = context.applicationContext
         if (isInitialized) {
             loadAd(appContext)
@@ -82,6 +91,7 @@ object RewardedAdManager {
         onLoaded: (() -> Unit)? = null,
         onFailed: ((Int?, String) -> Unit)? = null
     ) {
+        if (!ADS_ENABLED) return
         loadAdInternal(
             context = context,
             unitId = adUnitId,

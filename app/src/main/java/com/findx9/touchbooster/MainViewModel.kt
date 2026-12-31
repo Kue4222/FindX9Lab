@@ -64,7 +64,7 @@ data class MainUiState(
         get() = rootStatus == RootStatus.CHECKING || runningCommandId != null || runningProTaskId != null
 
     fun isProTweaksUnlocked(nowMs: Long = System.currentTimeMillis()): Boolean =
-        proUnlockedUntilMs > nowMs
+        !RewardedAdManager.ADS_ENABLED || proUnlockedUntilMs > nowMs
 
     val lastActiveProfileLabel: String?
         get() = lastActiveCommandId?.let { RootCommands.findById(it)?.hzLabel }

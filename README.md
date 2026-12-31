@@ -35,8 +35,8 @@ An **Android Native** app built with **Kotlin**, **Jetpack Compose (Material 3)*
 - **Bilingual (TH / EN)** language switcher inside the app.
 
 ## Build & Sign
-- **Debug APK:** `./gradlew assembleDebug` (automatically uses Google's official Test Rewarded Ad Unit ID).
-- **Release APK:** `./gradlew assembleRelease` (uses production Ad Unit ID only, with AdMob ProGuard rules in `app/proguard-rules.pro`).
+- **Debug APK:** `./gradlew assembleDebug`
+- **Release APK:** `./gradlew assembleRelease` (v0.1 ships with **ads disabled** — all 7 Pro Tweaks are unlocked free during development).
 
 ## Credits
 - Built with **Gemini / Google Antigravity** (architecture, Kotlin/Jetpack Compose UI, AGSL Liquid Glass shaders, root tweak scripts, builds, and documentation).
