@@ -2,6 +2,8 @@
 
 An **Android Native** app built with **Kotlin**, **Jetpack Compose (Material 3)**, and **`libsu 6.0.0`** for controlling **HBP5 Touch Sampling Rate** and **7 Pro Raw Tweak categories** on rooted **OPPO Find X9** devices, featuring a full **iOS Liquid Glass** UI.
 
+> **Designed specifically for OPPO Find X9** — Tailored for **OPPO Find X9 (ColorOS / Dimensity / Synaptics S3910 / HBP5)** to deliver **full performance and maximum touch/frame efficiency**. Other rooted Android devices may only have partial compatibility.
+
 > 📥 **Latest Release:** [GitHub Releases v0.1](https://github.com/Kue4222/FindX9Lab/releases/tag/v0.1)
 
 ## Features
