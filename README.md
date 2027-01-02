@@ -34,6 +34,27 @@ An **Android Native** app built with **Kotlin**, **Jetpack Compose (Material 3)*
 - **Subtle Touch Glow** — Soft, faint neutral white light under touch/scroll.
 - **Bilingual (TH / EN)** language switcher inside the app.
 
+## Device Compatibility
+
+### 1. Confirmed Native HBP5 Architecture (`vendor-oplus-hardware-touch-V2-hbp5-service`)
+Devices confirmed to ship `vendor-oplus-hardware-touch-V2-hbp5-service` in `/odm/bin/hw/` like **OPPO Find X9**, offering the best chance of working out of the box (especially models using `syna_tcm_v1` + Synaptics touch IC):
+- **OPPO Find X9 Series (Dimensity 9500 / ColorOS 16–17)** — Primary target (full performance)
+  - OPPO Find X9 (`CPH2797` / CN)
+  - OPPO Find X9 Pro / Find X9s Pro / Find X9 Ultra
+- **OnePlus Flagships (`SM8850` / Snapdragon 8 Elite Gen 5)**
+  - OnePlus 15 (confirmed via [LineageOS `sm8850-common`](https://github.com/LineageOS/android_device_oneplus_sm8850-common/blob/lineage-24.0/extract-files.py) and [XDA crDroid](https://xdaforums.com/t/closed-rom-16-unofficial-crdroid-12-for-oneplus-15.4790391/page-3) to use `V2-hbp5-service` with `touchDaemon`)
+  - OnePlus 15R (shared platform)
+- **OnePlus Ace Series (`SM8750` / Snapdragon 8 Elite)**
+  - OnePlus Ace 6 (CN, codename `ktm`) — confirmed via [LineageOS `oneplus_ktm`](https://github.com/LineageOS/android_device_oneplus_ktm/blob/lineage-24.0/extract-files.py) and [TWRP `oplus_sm87xx`](https://github.com/kmiit/twrp_device_oplus_sm87xx/issues/3) to use `V2-hbp5-service`
+
+### 2. Shared Touch XML Structure (Potential / Driver Check Required)
+Devices using Touch HAL V2 and reading `vnd_custom_config_main.xml` from `/data/vendor/touchconfig/` or `/data/vendor/touch/`, though the daemon version (e.g., standard `V2-service` or earlier HBP) or touch IC (e.g., Goodix instead of Synaptics) may differ:
+- **OPPO Find X8 Series:** Find X8, Find X8 Pro, Find X8 Ultra (ColorOS 15–16)
+- **OnePlus 13 & Ace 5 Series:** OnePlus 13, OnePlus 13R, OnePlus Ace 5 / Ace 5 Pro
+- **Recent Realme GT Series:** e.g., Realme GT 7 Pro and flagship models running Realme UI 6.0 / 7.0+ (and future ColorOS 17-based builds)
+
+> **Note:** On non-Find X9 devices, verify your touch daemon/XML paths and note that **Pro Tweaks** categories tuned for MediaTek Dimensity (`FPSGO v8`, `gpufreqv2`/GED) only apply to matching chipsets.
+
 ## Build & Sign
 - **Debug APK:** `./gradlew assembleDebug`
 - **Release APK:** `./gradlew assembleRelease` (v0.1 ships with **ads disabled** — all 7 Pro Tweaks are unlocked free during development).
